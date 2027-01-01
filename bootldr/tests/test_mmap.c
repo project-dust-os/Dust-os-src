@@ -8,7 +8,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <sys/bootinfo.h>
-#include "mmap.h"
+#include <src/mm/mmap.h>
 
 static int failures = 0;
 

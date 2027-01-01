@@ -11,16 +11,19 @@
 static const EFI_GUID rsdp_id = { .data1 = 0x8868e871,
 				  .data2 = 0xe4f1,
 				  .data3 = 0x11d3,
-				  .data4 = { 0xbc, 0x22, 0x00, 0x80, 0xc7, 0x3c, 0x88, 0x81 } };
+				  .data4 = { 0xbc, 0x22, 0x00, 0x80, 0xc7, 0x3c, 0x88,
+					     0x81 } };
 
 static const EFI_GUID smbios_id = { .data1 = 0xf2fd1544,
 				    .data2 = 0x9794,
 				    .data3 = 0x4a2c,
-				    .data4 = { 0x99, 0x2e, 0xe5, 0xbb, 0xcf, 0x20, 0xe3, 0x94 } };
+				    .data4 = { 0x99, 0x2e, 0xe5, 0xbb, 0xcf, 0x20, 0xe3,
+					       0x94 } };
 
 static bool comp_id(const EFI_GUID *guid, const EFI_GUID *id)
 {
-	if (guid->data1 != id->data1 || guid->data2 != id->data2 || guid->data3 != id->data3) {
+	if (guid->data1 != id->data1 || guid->data2 != id->data2 ||
+	    guid->data3 != id->data3) {
 		return false;
 	}
 

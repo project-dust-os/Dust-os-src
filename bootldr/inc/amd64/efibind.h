@@ -1,5 +1,5 @@
-#ifndef EFI_X86_64_H
-#define EFI_X86_64_H
+#ifndef EFI_AMD64_H
+#define EFI_AMD64_H
 
 #include <stdint.h>
 #include <stddef.h>

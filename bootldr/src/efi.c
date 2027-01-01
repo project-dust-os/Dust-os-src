@@ -26,6 +26,9 @@ EFI_STATUS EFIAPI efi_main(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable
 	// disable compiler warnings from ImageHandle
 	(void)ImageHandle;
 
+	bool gop, table_acpi;
+	mmap_status map_stat;
+
 	EFI_BOOT_SERVICES *bs = (EFI_BOOT_SERVICES *)SystemTable->BootServices;
 
 	size_t size = 0;
@@ -53,19 +56,19 @@ EFI_STATUS EFIAPI efi_main(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable
 		return EFI_LOAD_ERROR;
 	}
 
-	mmap_status map_stat = mem_conv(raw_map, desc_size, count, map, MAX_MAP_ENTRY, &written);
+	map_stat = mem_conv(raw_map, desc_size, count, map, MAX_MAP_ENTRY, &written);
 	if (map_stat != MMAP_OK || written != count) {
 		return EFI_LOAD_ERROR;
 	}
 	bi.fb = (framebuffer){ 0 };
 
-	bool gop = gop_data(bs, &bi.fb);
+	gop = gop_data(bs, &bi.fb);
 	if (!gop) {
 		return EFI_LOAD_ERROR;
 	}
 
-	bool table_acpi = acpi_init((EFI_CONFIGURATION_TABLE *)SystemTable->ConfigurationTable,
-				    SystemTable->NumberOfTableEntries, &bi.fm_table);
+	table_acpi = acpi_init((EFI_CONFIGURATION_TABLE *)SystemTable->ConfigurationTable,
+			       SystemTable->NumberOfTableEntries, &bi.fm_table);
 
 	uint32_t hdr_flags = BOOT_FLAG_MMAP_NORMALIZED | BOOT_FLAG_FRAMEBUFFER;
 	if (table_acpi) {

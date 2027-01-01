@@ -1,8 +1,6 @@
-project(BOOTX64 LANGUAGES C)
+project(bootmgr LANGUAGES C)
 
-add_executable(${PROJECT_NAME})
-
-target_sources(${PROJECT_NAME} PRIVATE
+set(DUST_SOURCE_FILE
       src/efi.c
       lib/fmt.c
       lib/acpi.c
@@ -10,6 +8,10 @@ target_sources(${PROJECT_NAME} PRIVATE
       drivers/serial.c
       src/sys/handoff.c
       src/mm/mmap.c
+)
+
+add_executable(${PROJECT_NAME}
+      ${DUST_SOURCE_FILE}
 )
 
 target_include_directories(${PROJECT_NAME} PRIVATE
@@ -24,18 +26,20 @@ target_compile_definitions(${PROJECT_NAME} PRIVATE
 )
 
 target_compile_options(${PROJECT_NAME} PRIVATE
+      --target=x86_64-w64-windows-gnu
       -Wall
       -Wextra
       -Werror
       -Wpedantic
       -ffreestanding
       -O3
-      -g
       -mno-red-zone
       -fno-stack-protector
 )
 
 target_link_options(${PROJECT_NAME} PRIVATE
+      --target=x86_64-w64-windows-gnu
+      -fuse-ld=bfd
       -nostdlib
       -Wl,--subsystem,10
       -Wl,-e,efi_main
@@ -46,4 +50,5 @@ set_target_properties(${PROJECT_NAME} PROPERTIES
       C_STANDARD 23
       C_STANDARD_REQUIRED ON
       C_EXTENSIONS OFF
+      SUFFIX ".efi"
 )

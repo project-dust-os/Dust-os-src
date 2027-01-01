@@ -1,8 +1,7 @@
-#ifndef _SETJMP_X86_64_H
-#define _SETJMP_X86_64_H
+#ifndef _SETJMP_AMD64_H
+#define _SETJMP_AMD64_H
 
-#include <stdint.h>
-#include "eficompiler.h"
+#include <inc/eficompiler.h>
 
 #define EFI_SETJUMP_BUFFER 8
 

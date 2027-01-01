@@ -18,15 +18,15 @@ static EFI_GUID guid = { .data1 = 0x9042a9de,
 
 static bool verified_data(EFI_GOP_MODE *mode, EFI_GOP_MODE_INFO *info)
 {
-	if (mode->SizeOfInfo < sizeof(EFI_GOP_MODE_INFO) || info->HorizontalResolution == 0 ||
-	    info->VerticalResolution == 0) {
+	if (mode->SizeOfInfo < sizeof(EFI_GOP_MODE_INFO) ||
+	    info->HorizontalResolution == 0 || info->VerticalResolution == 0) {
 		return false;
 	}
 	uint64_t pitch = info->PixelsPerScanLine * 4;
 	uint64_t height = info->VerticalResolution;
 
-	if (info->PixelsPerScanLine < info->HorizontalResolution || mode->FrameBufferBase == 0 ||
-	    mode->FrameBufferSize < pitch * height) {
+	if (info->PixelsPerScanLine < info->HorizontalResolution ||
+	    mode->FrameBufferBase == 0 || mode->FrameBufferSize < pitch * height) {
 		return false;
 	}
 	return true;
