@@ -34,7 +34,7 @@ typedef struct {
 	uint32_t reserved[6];
 } boot_info_header;
 _Static_assert(sizeof(boot_info_header) == BOOT_HEADER_SIZE,
-	      "boot_info_header is 64-bytes");
+	       "boot_info_header is 64-bytes");
 
 #define BOOT_FLAG_IDENTITY_MAP (1U << 0)
 #define BOOT_FLAG_PAGING (1U << 1)
@@ -159,10 +159,9 @@ typedef struct {
 	uint8_t tail[16];
 } boot_info;
 _Static_assert(sizeof(boot_info) == BOOT_TOTAL_SIZE,
-	      "boot_info must be 288-bytes struct");
+	       "boot_info must be 288-bytes struct");
 _Static_assert(offsetof(boot_info, tail) == 272, "tail now 272-bytes");
-_Static_assert(_Alignof(boot_info) == BOOT_ALIGN,
-	      "now boot_info has been align off");
+_Static_assert(_Alignof(boot_info) == BOOT_ALIGN, "now boot_info has been align off");
 _Static_assert(sizeof(((boot_info *)0)->tail) == 16, "access tail");
 
 #endif // DUST_BOOTINFO_H
