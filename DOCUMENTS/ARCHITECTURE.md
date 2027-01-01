@@ -204,7 +204,8 @@ Each decision should be recorded here with a date and a one-paragraph rationale
 when it is made. Status follows the legend in [README.md](README.md): Decided,
 Provisional, Pending, or Blocked.
 
-**D-1. Boot contract.** *Pending.* Define the handoff contract between the boot
+**D-1. Boot contract.** *Pending.* Draft proposal in
+[BOOT_CONTRACT.md](BOOT_CONTRACT.md). Define the handoff contract between the boot
 application and the kernel: entry state, boot information layout, and memory
 ownership. Recommendation: define it as a versioned header shared by both sides,
 and treat any change to it as a breaking change.

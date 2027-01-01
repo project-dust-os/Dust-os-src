@@ -7,6 +7,8 @@ private and the software is proprietary; see [LICENSE](../LICENSE) and
 | Document | Purpose | Audience |
 | --- | --- | --- |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | What the system is meant to be, what it is now, technical debt, technical decisions D-1 to D-7 | Maintainers, team |
+| [BOOT_CONTRACT.md](BOOT_CONTRACT.md) | Draft boot handoff contract (D-1): entry state, stack, boot_info, memory ownership | Maintainers, bootloader and kernel developers |
+| [KERNEL_DESIGN.md](KERNEL_DESIGN.md) | Draft kernel design notes: modular monolithic modules, thread/task model, portable architecture boundaries | Maintainers, kernel developers |
 | [ELD_FORMAT.md](ELD_FORMAT.md) | Draft specification (format version 1) of the ELD kernel image format and ELF conversion rules | Maintainers, bootloader and kernel developers |
 | [IP_POLICY.md](IP_POLICY.md) | Ownership, confidentiality tiers, third-party code, customer licensing, brand, export control, decisions D-8 to D-18 | Owner, team, counsel |
 | [RELEASE_PROCESS.md](RELEASE_PROCESS.md) | Versioning, quality gates, artifact signing, distribution, rollback, release records | Owner, release engineer |
