@@ -2,7 +2,7 @@
 
 ## Ownership
 
-Copyright (c) 2026 devennw. All rights reserved.
+Copyright (c) 2026 The DUST-OS project.
 
 DUST-OS is a private, proprietary, and confidential project. All original source
 code, headers, assembly, linker scripts, build files, documentation, designs, and
@@ -29,7 +29,7 @@ the file, above any include directives:
 
     // SPDX-License-Identifier: LicenseRef-Dust-OS-Proprietary
     /*
-     * Copyright (c) 2026 devennw. All rights reserved. Confidential. 
+     * Copyright (c) 2026 your-identity. All rights reserved.
      */
 
 Files that are wholly or partly derived from a Third-Party Component must retain
