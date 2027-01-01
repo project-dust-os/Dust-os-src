@@ -6,7 +6,7 @@
 #ifndef _ELD_H
 #define _ELD_H
 
-#include <eld64.h>
-#include <eld32.h>
+#include <sys/eld64.h>
+#include <sys/elf64.h>
 
 #endif
